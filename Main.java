@@ -14,6 +14,7 @@ public class Main {
             InventoryData inventoryData = new InventoryData();
             Inventory inventory = new Inventory();
             Shop shop = new Shop();
+            WeatherSystem weather = new WeatherSystem();   // [WEATHER] new
 
             // Initialize farm plots collection (Starts with 4 plots)
             List<Plot> plots = new ArrayList<>();
@@ -31,14 +32,16 @@ public class Main {
                 System.out.println("\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
                 System.out.printf("  Day: %d | Gold: %d | Plots: %d | Seeds: %d | Plants: %d",
                         presentDay, player.getGold(), plots.size(), inventoryData.getSeedCount(), inventoryData.getPlantCount());
-                System.out.println("\n+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n");
+                System.out.println("\n  " + weather.getWeatherReport());   // [WEATHER] new line
+                System.out.println("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+\n");
                 System.out.println("Commands: ");
                 System.out.println("(1) Manage Farm");
                 System.out.println("(2) Shop");
                 System.out.println("(3) View Inventory / Sell Plants");
                 System.out.println("(4) Add Farm Plots [Cost: " + (plots.size() * 50) + " Gold]");
-                System.out.println("(5) Sleep [Progress to the next day]");
-                System.out.println("(6) Exit Game\n");
+                System.out.println("(5) Water Plants");                                  // [WEATHER] new
+                System.out.println("(6) Sleep [Progress to the next day]");              // [WEATHER] was 5
+                System.out.println("(7) Exit Game\n");                                  // [WEATHER] was 6
                 System.out.print("Select an option: ");
 
                 String input = scanner.nextLine().trim();
@@ -65,16 +68,17 @@ public class Main {
                             System.out.println("Expansion Error: " + e.getMessage());
                         }
                         break;
-                    case "5": 
+                    case "5":                                                  // [WEATHER] new case
+                        Plot.waterPlots(scanner, plots);
+                        break;
+                    case "6":                                                  // [WEATHER] was "5"
                         presentDay++;
-                        for (Plot p : plots) {
-                            p.nextDay();
-                        }
+                        weather.nextDay(presentDay, plots);   // [WEATHER] replaces the old for-loop of p.nextDay()
                         System.out.println("Advanced to the next day.");
                         break;
-                    case "6":
+                    case "7":                                                  // [WEATHER] was "6"
                         running = false;
-                        System.out.println("=> Option 6 selected: Goodbye! Come again soon.");
+                        System.out.println("=> Option 7 selected: Goodbye! Come again soon.");
                         break;
                     default:
                         System.out.println("ERROR!. Please try again.");
@@ -82,5 +86,3 @@ public class Main {
             }
     }
 }
-
-
