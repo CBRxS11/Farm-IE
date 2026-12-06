@@ -19,6 +19,7 @@ public class InventoryPanel extends JPanel {
     private final Color cardBackground = new Color(203, 203, 203);
     private final Color buttonGreen = new Color(76, 100, 48);
 
+    // init inventory panel just in case...
     public InventoryPanel(
             Player player,
             InventoryData inventoryData,
@@ -63,6 +64,7 @@ public class InventoryPanel extends JPanel {
         refreshInventory();
     }
 
+    //mmmmmm Greennnn
     private JPanel createHeader() {
 
         JPanel header = new JPanel(new BorderLayout());
@@ -553,6 +555,7 @@ public class InventoryPanel extends JPanel {
         }
     }
 
+    //load image for eyecandy
     @Override
         protected void paintComponent(Graphics g) {
         super.paintComponent(g);

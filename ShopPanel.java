@@ -20,6 +20,10 @@ public class ShopPanel extends JPanel {
     private final Color cardBackground = new Color(203, 203, 203);
     private final Color buttonGreen = new Color(76, 100, 48);
 
+    /* 
+    Init shop
+    just in case i go insane
+    */
     public ShopPanel(
             Player player,
             InventoryData inventoryData,
@@ -59,6 +63,7 @@ public class ShopPanel extends JPanel {
         refreshShop();
     }
 
+    // green mmmmmmmmmmm
     private JPanel createHeader() {
 
         JPanel header = new JPanel(new BorderLayout());
@@ -174,6 +179,7 @@ public class ShopPanel extends JPanel {
         productList.add(Box.createVerticalStrut(10));
     }
 
+    // Seed section
     private JPanel createSeedCard(
             Supplier<Seed> seedFactory
     ) {
@@ -222,8 +228,7 @@ public class ShopPanel extends JPanel {
         card.setBorder(
                 BorderFactory.createCompoundBorder(
                         new LineBorder(
-                                new Color(180, 155, 115),
-                                1
+                                new Color(180, 155, 115), 1
                         ),
                         new EmptyBorder(12, 15, 12, 15)
                 )
@@ -347,6 +352,7 @@ public class ShopPanel extends JPanel {
         }
     }
 
+    //o yeah, load image for eyecandy
     @Override
         protected void paintComponent(Graphics g) {
         super.paintComponent(g);

@@ -6,7 +6,8 @@ public class GuiMain {
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
-
+                
+            // Indicator for preloading assets
             JWindow loading = new JWindow();
 
             JPanel panel = new JPanel(
@@ -57,6 +58,7 @@ public class GuiMain {
                     return null;
                 }
 
+                // Close indicator
                 @Override
                 protected void done() {
                     try {

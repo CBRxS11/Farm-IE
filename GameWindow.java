@@ -532,6 +532,8 @@ private void styleTopButton(JButton button) {
         });
     }
 
+    // Messing around the java graphics env, this will use GPU info
+    // Adds "f11" as keybind to fullscreen
     private void toggleFullscreen() {
 
         if (!isFullscreen) {
