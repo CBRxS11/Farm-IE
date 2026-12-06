@@ -65,7 +65,7 @@ private static Path findAsset(String file) {
                 return path;
             }
 
-            Path nested = current.resolve("Farm-IE-3")
+            Path nested = current.resolve("Farm-IE")
                     .resolve(file);
 
             if (Files.isRegularFile(nested)) {
