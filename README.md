@@ -95,7 +95,7 @@ The GUI needs the `assets/` folder in the same folder as the `.java` files.
 - No cap on the number of plots.
 - The GUI keeps its own plot list and day counter, separate from the console version.
 - No Collection Book, no selling seeds back, no saving or loading.
-- A damaged plant can still be harvested; damage only halves its growth speed.
+- A damaged plant can still be harvested; damage only halves its growth speed. (java 25 bug)
  
 ## Team
  
